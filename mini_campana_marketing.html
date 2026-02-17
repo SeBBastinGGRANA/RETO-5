@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Campaña - 20 Años de Experiencia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .eslogan-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .eslogan-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .eslogan {
+            font-size: 2em;
+            font-weight: bold;
+            color: #764ba2;
+            font-style: italic;
+            padding: 20px;
+            border-left: 5px solid #667eea;
+            background: #f8f9fa;
+            margin: 20px 0;
+        }
+
+        .posts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .instagram-post {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: slideUp 1s ease-out;
+        }
+
+        .instagram-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #efefef;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .instagram-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .instagram-content::before {
+            content: "✨";
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            top: -20px;
+            right: -20px;
+        }
+
+        .instagram-content h3 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            z-index: 1;
+        }
+
+        .instagram-content p {
+            font-size: 1.3em;
+            z-index: 1;
+        }
+
+        .instagram-actions {
+            padding: 15px;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .icon {
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .icon:hover {
+            transform: scale(1.2);
+        }
+
+        .instagram-caption {
+            padding: 0 15px 15px;
+            line-height: 1.6;
+        }
+
+        .twitter-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .twitter-section h2 {
+            color: #1DA1F2;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .twitter-post {
+            background: #f8f9fa;
+            border: 1px solid #e1e8ed;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .twitter-post:hover {
+            background: #e8f5fe;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(29, 161, 242, 0.3);
+        }
+
+        .twitter-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .twitter-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #1DA1F2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .twitter-text {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #14171a;
+            margin-bottom: 15px;
+        }
+
+        .hashtags {
+            color: #1DA1F2;
+            font-weight: 500;
+        }
+
+        .twitter-stats {
+            display: flex;
+            gap: 20px;
+            color: #657786;
+            font-size: 0.9em;
+            padding-top: 10px;
+            border-top: 1px solid #e1e8ed;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .copy-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .copy-button:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .copied-notification {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .posts-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .eslogan {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Mini Campaña Digital - Primer Día Como Pasante</h1>
+
+        <!-- Sección de Eslogan -->
+        <div class="eslogan-section">
+            <h2>📢 Eslogan de la Campaña</h2>
+            <div class="eslogan">
+                "20 años de experiencia, infinitas posibilidades digitales"
+            </div>
+            <p style="color: #666; margin-top: 15px;">
+                Mensaje alternativo: "Dos décadas de confianza, ahora a un click de distancia"
+            </p>
+            <button class="copy-button" onclick="copyEslogan()">📋 Copiar Eslogan</button>
+            <div id="copied-eslogan" class="copied-notification">¡Eslogan copiado!</div>
+        </div>
+
+        <!-- Contenedor de Posts -->
+        <div class="posts-container">
+            <!-- Post de Instagram -->
+            <div class="instagram-post">
+                <div class="instagram-header">
+                    <div class="profile-pic">20</div>
+                    <div>
+                        <strong>tu_empresa_oficial</strong>
+                        <div style="font-size: 0.9em; color: #666;">Patrocinado</div>
+                    </div>
+                </div>
+                <div class="instagram-content">
+                    <h3>20 AÑOS</h3>
+                    <p>de experiencia</p>
+                    <p style="font-size: 1.5em; margin-top: 20px;">📱 Ahora en Digital</p>
+                </div>
+                <div class="instagram-actions">
+                    <div class="action-icons">
+                        <span class="icon">❤️</span>
+                        <span class="icon">💬</span>
+                        <span class="icon">📤</span>
+                    </div>
+                </div>
+                <div class="instagram-caption">
+                    <strong>tu_empresa_oficial</strong> Dos décadas construyendo confianza, ahora conectamos contigo en el mundo digital. 💼✨ 
+                    <span style="color: #1877f2;">#20AñosDeExperiencia #TransformaciónDigital #NuevaEra #ConfianzaQueTrascendende</span>
+                </div>
+                <button class="copy-button" onclick="copyInstagramCaption()">📋 Copiar Caption</button>
+                <div id="copied-instagram" class="copied-notification">¡Caption copiado!</div>
+            </div>
+        </div>
+
+        <!-- Sección de Twitter/X -->
+        <div class="twitter-section">
+            <h2>
+                <span style="font-size: 1.5em;">𝕏</span>
+                Tres Publicaciones para X (Twitter)
+            </h2>
+
+            <!-- Tweet 1 -->
+            <div class="twitter-post" onclick="highlightPost(this)">
+                <div class="twitter-header">
+                    <div class="twitter-avatar">20</div>
+                    <div>
+                        <strong>Tu Empresa</strong> <span style="color: #657786;">@tu_empresa · Ahora</span>
+                    </div>
+                </div>
+                <div class="twitter-text">
+                    🎯 <strong>20 años no se improvisan.</strong><br><br>
+                    Mientras otros prometen, nosotros demostramos. Dos décadas de experiencia avalan cada proyecto que entregamos.<br><br>
+                    ¿Listo para trabajar con verdaderos profesionales?<br><br>
+                    <span class="hashtags">#Experiencia #Confianza #Calidad</span>
+                </div>
+                <div class="twitter-stats">
+                    <span class="stat">💬 45</span>
+                    <span class="stat">🔄 128</span>
+                    <span class="stat">❤️ 342</span>
+                </div>
+                <button class="copy-button" onclick="copyTweet(1, event)">📋 Copiar Tweet</button>
+            </div>
+
+            <!-- Tweet 2 -->
+            <div class="twitter-post" onclick="highlightPost(this)">
+                <div class="twitter-header">
+                    <div class="twitter-avatar">20</div>
+                    <div>
+                        <strong>Tu Empresa</strong> <span style="color: #657786;">@tu_empresa · Ahora</span>
+                    </div>
+                </div>
+                <div class="twitter-text">
+                    💡 <strong>La experiencia es nuestra mejor carta de presentación</strong><br><br>
+                    ✅ 20 años en el mercado<br>
+                    ✅ Miles de clientes satisfechos<br>
+                    ✅ Soluciones probadas y efectivas<br><br>
+                    Hoy damos el salto digital. ¿Nos acompañas?<br><br>
+                    <span class="hashtags">#TransformaciónDigital #NuevaEra #Innovación</span>
+                </div>
+                <div class="twitter-stats">
+                    <span class="stat">💬 67</span>
+                    <span class="stat">🔄 203</span>
+                    <span class="stat">❤️ 521</span>
+                </div>
+                <button class="copy-button" onclick="copyTweet(2, event)">📋 Copiar Tweet</button>
+            </div>
+
+            <!-- Tweet 3 -->
+            <div class="twitter-post" onclick="highlightPost(this)">
+                <div class="twitter-header">
+                    <div class="twitter-avatar">20</div>
+                    <div>
+                        <strong>Tu Empresa</strong> <span style="color: #657786;">@tu_empresa · Ahora</span>
+                    </div>
+                </div>
+                <div class="twitter-text">
+                    🚀 <strong>BREAKING:</strong> 20 años de experiencia ahora disponibles en tu smartphone<br><br>
+                    Lo que nos tomó dos décadas perfeccionar, ahora está a un mensaje de distancia.<br><br>
+                    📩 Contáctanos y descubre por qué seguimos siendo líderes<br><br>
+                    <span class="hashtags">#Líder #ExperienciaDigital #ConectaConNosotros</span>
+                </div>
+                <div class="twitter-stats">
+                    <span class="stat">💬 89</span>
+                    <span class="stat">🔄 156</span>
+                    <span class="stat">❤️ 634</span>
+                </div>
+                <button class="copy-button" onclick="copyTweet(3, event)">📋 Copiar Tweet</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para copiar el eslogan
+        function copyEslogan() {
+            const eslogan = "20 años de experiencia, infinitas posibilidades digitales";
+            navigator.clipboard.writeText(eslogan).then(() => {
+                showNotification('copied-eslogan');
+            });
+        }
+
+        // Función para copiar el caption de Instagram
+        function copyInstagramCaption() {
+            const caption = "Dos décadas construyendo confianza, ahora conectamos contigo en el mundo digital. 💼✨ #20AñosDeExperiencia #TransformaciónDigital #NuevaEra #ConfianzaQueTrascendende";
+            navigator.clipboard.writeText(caption).then(() => {
+                showNotification('copied-instagram');
+            });
+        }
+
+        // Función para copiar tweets
+        function copyTweet(number, event) {
+            event.stopPropagation();
+            let tweetText = '';
+
+            if (number === 1) {
+                tweetText = "🎯 20 años no se improvisan.
+
+Mientras otros prometen, nosotros demostramos. Dos décadas de experiencia avalan cada proyecto que entregamos.
+
+¿Listo para trabajar con verdaderos profesionales?
+
+#Experiencia #Confianza #Calidad";
+            } else if (number === 2) {
+                tweetText = "💡 La experiencia es nuestra mejor carta de presentación
+
+✅ 20 años en el mercado
+✅ Miles de clientes satisfechos
+✅ Soluciones probadas y efectivas
+
+Hoy damos el salto digital. ¿Nos acompañas?
+
+#TransformaciónDigital #NuevaEra #Innovación";
+            } else if (number === 3) {
+                tweetText = "🚀 BREAKING: 20 años de experiencia ahora disponibles en tu smartphone
+
+Lo que nos tomó dos décadas perfeccionar, ahora está a un mensaje de distancia.
+
+📩 Contáctanos y descubre por qué seguimos siendo líderes
+
+#Líder #ExperienciaDigital #ConectaConNosotros";
+            }
+
+            navigator.clipboard.writeText(tweetText).then(() => {
+                const button = event.target;
+                const originalText = button.innerHTML;
+                button.innerHTML = '✅ ¡Copiado!';
+                button.style.background = '#4CAF50';
+
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '#667eea';
+                }, 2000);
+            });
+        }
+
+        // Función para mostrar notificaciones
+        function showNotification(id) {
+            const notification = document.getElementById(id);
+            notification.style.display = 'block';
+
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 2000);
+        }
+
+        // Función para resaltar posts al hacer click
+        function highlightPost(element) {
+            // Remover highlight previo
+            document.querySelectorAll('.twitter-post').forEach(post => {
+                post.style.borderLeft = 'none';
+            });
+
+            // Agregar highlight al post clickeado
+            element.style.borderLeft = '4px solid #1DA1F2';
+
+            setTimeout(() => {
+                element.style.borderLeft = 'none';
+            }, 3000);
+        }
+
+        // Animación de entrada
+        window.addEventListener('load', () => {
+            console.log('Mini Campaña Digital Cargada ✅');
+            console.log('Desarrollado para el Reto del Primer Día de Pasantía');
+        });
+
+        // Easter egg: Konami code
+        let konamiCode = [];
+        const konamiPattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-10);
+
+            if (konamiCode.join(',') === konamiPattern.join(',')) {
+                alert('🎉 ¡Felicidades! Has desbloqueado el secreto del pasante. Tu jefe quedará impresionado.');
+            }
+        });
+    </script>
+</body>
+</html>
